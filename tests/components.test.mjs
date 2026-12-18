@@ -211,8 +211,8 @@ test('Brand identity and action accent remain separate token contracts', () => {
   assert.match(spec, /品牌色只用於站點識別/);
   assert.match(guide, /品牌識別色與操作色/);
   assert.match(smoke, /brandIdentityRendered/);
-  assert.match(smoke, /primaryUsesAccent/);
-  assert.match(smoke, /footerUsesMutedText/);
+  assert.match(smoke, /primaryUsesButtonToken/);
+  assert.match(smoke, /footerUsesFaintText/);
 });
 
 
