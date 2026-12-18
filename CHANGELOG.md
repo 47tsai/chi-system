@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- 修正深色雙主色：各品牌 dark 覆寫補 `color.accent-tech` 與主按鈕三態（跟站色深色 accent 走，chi 品牌新增 dark 區塊）。此前深色標題點綴字、eyebrow、漢堡中線與主按鈕掉回預設青藍 `#6FD3F2`，與站識別色並存（齊 2026-12-18 在 status 控制台指出：logo 綠、標題青藍）。淺藍只剩無品牌時的深色預設。深色主按鈕改站色亮階底＋深字 `#14202A`，逐站對比：auth 6.16、chi 6.11、fg 9.62、h 6.95、merch 7.05、nav 7.42、status 10.64，皆過 AA。各站重釘後生效；status 已先在 shared.css 補覆寫，重釘後可移除。
+- 修正深色雙主色：各品牌 dark 覆寫補 `color.accent-tech` 與主按鈕三態（跟站色深色 accent 走，chi 品牌新增 dark 區塊）。此前深色標題點綴字、eyebrow、漢堡中線與主按鈕掉回預設青藍 `#6FD3F2`，與站識別色並存（齊 2026-12-18 在 status 控制台指出：logo 綠、標題青藍）。淺藍只剩無品牌時的深色預設。深色主按鈕改站色亮階底＋深字 `#14202A`，逐站對比：auth 6.16、chi 6.11、fg 9.62、h 6.95、merch 7.05、nav 7.42、status 10.64，皆過 AA。各站重釘後生效；status 已先在 shared.css 補覆寫，重釘後該覆寫可拿掉。
 
 ## v2.0.0 — 2026-12-18
 
