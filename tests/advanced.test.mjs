@@ -21,9 +21,16 @@ test('advanced tokens: tech accent, gold, grid, watermark in both themes', () =>
   assert.match(tokensCss, /\[data-chi-density="data"\]/);
 });
 
-test('dark primary button is tech accent, brand retreats to identity', () => {
+test('dark primary button and tech accent follow site brand (no dual primary)', () => {
+  // 無品牌時深色預設仍是科技淺藍；有品牌時 accent-tech 與主按鈕跟站色走
   assert.match(tokensCss, /\[data-chi-theme="dark"\] \{[^}]*--chi-button-primary-background: #6FD3F2/s);
-  assert.doesNotMatch(tokensCss, /\[data-chi-theme="dark"\]\[data-chi-brand="nav"\] \{[^}]*--chi-button-primary-background/s);
+  for (const [brand, hex] of [['status','#A8E063'],['nav','#35BDD8'],['h','#FF6EF7'],['fg','#FFB84D'],['merch','#A8A2E4'],['auth','#749EEA'],['chi','#6B9BFF']]) {
+    const block = new RegExp(`\\[data-chi-theme="dark"\\]\\[data-chi-brand="${brand}"\\] \\{[^}]*\\}`,'s');
+    assert.match(tokensCss, block);
+    const m = tokensCss.match(block)[0];
+    assert.ok(m.includes(`--chi-color-accent-tech: ${hex}`), `${brand} accent-tech`);
+    assert.ok(m.includes(`--chi-button-primary-background: ${hex}`), `${brand} button`);
+  }
 });
 
 test('hamburger: three equal lines, middle tech accent, no frame, X on open', () => {

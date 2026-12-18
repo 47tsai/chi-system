@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 修正深色雙主色：各品牌 dark 覆寫補 `color.accent-tech` 與主按鈕三態（跟站色深色 accent 走，chi 品牌新增 dark 區塊）。此前深色標題點綴字、eyebrow、漢堡中線與主按鈕掉回預設青藍 `#6FD3F2`，與站識別色並存（齊 2026-12-18 在 status 控制台指出：logo 綠、標題青藍）。淺藍只剩無品牌時的深色預設。深色主按鈕改站色亮階底＋深字 `#14202A`，逐站對比：auth 6.16、chi 6.11、fg 9.62、h 6.95、merch 7.05、nav 7.42、status 10.64，皆過 AA。各站重釘後生效；status 已先在 shared.css 補覆寫，重釘後可移除。
+
 ## v2.0.0 — 2026-12-18
 
 - 破壞性變更（major）：進階版設計語言落地，規格見 `docs/ADVANCED.md`（齊 2026-12-18 確認規格並同意施工）。miHoYo 科技感骨幹＋工具密度：深淺 token 全面換值（canvas 淺 `#F6F8FA`／深 `#141C24`、panel 深 `#1A222B`，為語意色在面板上過 AA 整體壓暗，規格原值對比僅約 4.0:1）、字階放大（display 64px／900、page-title 44px）、圓角階梯 10／12／14／16／18、動效 120／200／320ms。新增 semantic token：`color.bg/panel/panel-strong/panel-muted/line/line-soft/text/text-faint/accent-tech/gold/grid-line/watermark/gradient-*/on-gradient`；顏色職務分工（站色＝身分、淺藍＝深色點綴、金＝只給關鍵數字、語意色＝狀態）。語意色、六站識別色、菱形 C、斷點 768／1024、`chi-theme-mode` 三態皆不變；chi-auth 品牌色維持 `#175DDC`。
