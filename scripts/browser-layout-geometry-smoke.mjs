@@ -142,7 +142,7 @@ try {
             checks.headerFullWidth = !!hr && Math.abs(hr.x) < 1 && Math.abs(hr.width - width) < 1;
             checks.headerTokenHeight = !!hr && Math.abs(hr.height - (headerHeight + parseFloat(style(header, 'border-bottom-width')))) < 1;
             checks.headerThemeControlMeetsTouchTarget = rect($('.chi-header__theme')).height >= px('--chi-size-touch-min') - 1;
-            checks.subnavFullWidth = width < 768
+            checks.subnavFullWidth = viewportWidth < 768
               ? !!subnav && style(subnav, 'display') === 'none'
               : !!subnav && Math.abs(rect(subnav).width - width) < 1;
             checks.sidebarHidden = style(sidebar, 'display') === 'none';
