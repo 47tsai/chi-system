@@ -199,4 +199,7 @@ for (const key of accentOverrideBrands) {
   }
 }
 console.log(`Chrome token consumption smoke: ${passed}/${brands.length * themes.length * layouts.length} brand/theme/layout combinations passed.`);
-if (failures.length) { for (const failure of failures) console.error(JSON.stringify(failure)); process.exitCode = 1; }
+if (failures.length) { for (const failure of failures) {
+    console.error(JSON.stringify(failure));
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::${JSON.stringify(failure).slice(0, 900)}`);
+  } process.exitCode = 1; }

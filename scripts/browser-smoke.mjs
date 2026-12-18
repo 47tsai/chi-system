@@ -234,6 +234,9 @@ try {
 
 console.log(`Chrome interaction smoke: ${passed}/${sites.length * viewports.length * motionModes.length} site/viewport/motion combinations passed (theme, sidebar, responsive layout, overflow, focus-visible CSS contract, reduced motion, tabs, dialog).`);
 if (failures.length) {
-  for (const failure of failures) console.error(JSON.stringify(failure));
+  for (const failure of failures) {
+    console.error(JSON.stringify(failure));
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::${JSON.stringify(failure).slice(0, 900)}`);
+  }
   process.exitCode = 1;
 }

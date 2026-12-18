@@ -220,6 +220,9 @@ try {
 }
 console.log(`Chrome visual state regression smoke: ${passed}/${brands.length * themes.length} brand/theme combinations passed.`);
 if (failures.length) {
-  for (const failure of failures) console.error(JSON.stringify(failure));
+  for (const failure of failures) {
+    console.error(JSON.stringify(failure));
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::${JSON.stringify(failure).slice(0, 900)}`);
+  }
   process.exitCode = 1;
 }

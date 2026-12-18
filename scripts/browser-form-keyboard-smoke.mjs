@@ -159,4 +159,7 @@ try {
   }
 } finally { await new Promise((resolve) => server.close(resolve)); }
 console.log(`Chrome real form-keyboard smoke: ${passed}/${sites.length * viewports.length} site/viewport combinations passed.`);
-if (failures.length) { for (const failure of failures) console.error(JSON.stringify(failure)); process.exitCode = 1; }
+if (failures.length) { for (const failure of failures) {
+    console.error(JSON.stringify(failure));
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::${JSON.stringify(failure).slice(0, 900)}`);
+  } process.exitCode = 1; }
