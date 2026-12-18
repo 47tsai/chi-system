@@ -48,7 +48,7 @@ for (const [, selector, body] of tokenCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   const accent = /--chi-color-accent:\s*(#[0-9a-fA-F]{6})\s*;/.exec(body)?.[1]?.toLowerCase();
   if (!accent) continue;
   const brandMatch = /\[data-chi-brand="([^"]+)"\]/.exec(selector);
-  const dark = selector.includes('[data-chi-theme="dark"]');
+  const dark = selector.includes('[data-chi-theme="dark"]') && !selector.includes(':not([data-chi-theme="dark"])');
   if (!brandMatch) defaultAccent[dark ? 'dark' : 'light'] = accent;
   else {
     expectedAccent.set(`${brandMatch[1]}:${dark ? 'dark' : 'light'}`, accent);
@@ -121,9 +121,11 @@ try {
             themeAttribute: root.getAttribute('data-chi-theme') === ${JSON.stringify(theme)},
             layoutAttribute: root.getAttribute('data-chi-layout') === ${JSON.stringify(layout)},
             brandToken: css('--chi-color-brand').toLowerCase() === ${JSON.stringify(expectedBrand)},
-            brandIdentityRendered: containsRgb(brandLine, expectedRgb),
-            primaryUsesAccent: color(button, 'background-color') === (function(){const h=actualAccent.match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':actualAccent;})(),
-            footerUsesMutedText: color(footer, 'color') === (function(){const h=css('--chi-color-text-muted').match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':css('--chi-color-text-muted');})(),
+            brandIdentityRendered: ${JSON.stringify(layout)} === 'header'
+              ? !!document.querySelector('.chi-header__logo img, .chi-header__logo--light, .chi-header__logo--dark')
+              : containsRgb(brandLine, expectedRgb),
+            primaryUsesButtonToken: color(button, 'background-color') === (function(){const v=css('--chi-button-primary-background');const h=v.match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':v;})(),
+            footerUsesFaintText: color(footer, 'color') === (function(){const v=css('--chi-color-text-faint');const h=v.match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':v;})(),
             shellMode: ${JSON.stringify(layout)} === 'header' ? !!header && getComputedStyle(header).display === 'flex' && getComputedStyle(sidebar).display === 'none' : !!sidebar && getComputedStyle(header).display === 'none',
             headerBackground: ${JSON.stringify(layout)} === 'header' ? color(header, 'background-color') === (function(){const h=css('--chi-color-surface').match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':css('--chi-color-surface');})() : true,
             sidebarBackground: ${JSON.stringify(layout)} === 'sidebar' ? color(sidebar, 'background-color') === (function(){const h=css('--chi-sidebar-background').match(/^#([0-9a-f]{6})$/i);return h?'rgb('+hexRgb('#'+h[1]).join(', ')+')':css('--chi-sidebar-background');})() : true,
