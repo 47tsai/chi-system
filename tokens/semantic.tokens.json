@@ -118,6 +118,70 @@
     "warning-strong": {
       "$type": "color",
       "$value": "{color.semantic.warning-strong-light}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.canvas}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{color.surface}"
+    },
+    "panel-strong": {
+      "$type": "color",
+      "$value": "{color.neutral.surface-light}"
+    },
+    "panel-muted": {
+      "$type": "color",
+      "$value": "{color.panel.muted-light}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{color.border-subtle}"
+    },
+    "line-soft": {
+      "$type": "color",
+      "$value": "{color.neutral.sunken-light}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text-primary}"
+    },
+    "text-faint": {
+      "$type": "color",
+      "$value": "{color.neutral.text-faint-light}"
+    },
+    "accent-tech": {
+      "$type": "color",
+      "$value": "{color.accent.light}"
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "{color.gold.light}"
+    },
+    "grid-line": {
+      "$type": "color",
+      "$value": "{color.grid.light}"
+    },
+    "watermark": {
+      "$type": "color",
+      "$value": "{color.watermark.light}"
+    },
+    "gradient-start": {
+      "$type": "color",
+      "$value": "{color.gradient.start}"
+    },
+    "gradient-mid": {
+      "$type": "color",
+      "$value": "{color.gradient.mid}"
+    },
+    "gradient-end": {
+      "$type": "color",
+      "$value": "{color.gradient.end}"
+    },
+    "on-gradient": {
+      "$type": "color",
+      "$value": "{color.tech.on}"
     }
   },
   "shadow": {

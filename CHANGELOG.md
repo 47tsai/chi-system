@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v2.0.0 — 2026-12-18
+
+- 破壞性變更（major）：進階版設計語言落地，規格見 `docs/ADVANCED.md`（齊 2026-12-18 確認規格並同意施工）。miHoYo 科技感骨幹＋工具密度：深淺 token 全面換值（canvas 淺 `#F6F8FA`／深 `#141C24`、panel 深 `#1A222B`，為語意色在面板上過 AA 整體壓暗，規格原值對比僅約 4.0:1）、字階放大（display 64px／900、page-title 44px）、圓角階梯 10／12／14／16／18、動效 120／200／320ms。新增 semantic token：`color.bg/panel/panel-strong/panel-muted/line/line-soft/text/text-faint/accent-tech/gold/grid-line/watermark/gradient-*/on-gradient`；顏色職務分工（站色＝身分、淺藍＝深色點綴、金＝只給關鍵數字、語意色＝狀態）。語意色、六站識別色、菱形 C、斷點 768／1024、`chi-theme-mode` 三態皆不變；chi-auth 品牌色維持 `#175DDC`。
+- 破壞性變更：深色主按鈕改淺藍 `#6FD3F2` 底＋深字（各站 dark button 覆寫移除，站色退到 logo 與選中態）；按鈕改切角形；body 加 40px 網格底；Header 品牌線移除、副導覽選中態改點綴色底線，手機寬度導覽收進漢堡下拉；Sidebar 抽屜底改 panel-strong、手機觸發鈕改漢堡三線。既有 class 名與 runtime API 不移除，各站重釘後外觀整體換臉，須逐站驗收（nav 為第一試點）。
+- 新增元件：`components/advanced/`（hero／eyebrow／display／浮水印、漢堡選單齊調定版、搜尋列 ⌘K 與命令面板、分類標籤列、連結卡、統計卡金數字、卡片格漸層、膠囊標籤、高密度清單列、圖示磚與紅點）與 `components/menu/menu.js`（`ChiMenu.bind()`，Escape／點外收合、焦點返回）；三種密度 `data-chi-density="showcase|tool|data"`（舊 `compact` 相容保留）。示範頁與模板 hero 佔位同步更新。
+- 遷移方式：各站維持釘版不受影響；重釘 v2.0.0 前先讀 `docs/ADVANCED.md` §6 密度歸屬，套用後跑本站 CI 與深淺／手機截圖驗收；回滾切回 v1.2.0 tag 重建。
+
 ## v1.2.0 — 2026-11-17
 
 - status／h／merch 三站 accent 跟主題色走：tokens/brands/status.tokens.json、h.tokens.json、merch.tokens.json 新增淺／深兩套 accent 覆寫（primitives 新增 lime／fuchsia／violet 三套 accent 家族共 21 個原始值），眉標、側邊欄 active、主要按鈕、焦點環等配件不再 fallback 到藍色。起因是齊 2026-11-17 發現 status 站品牌是綠色、元件 accent 卻全是藍色：tokens.css 裡 `[data-chi-brand="status"]` 只覆寫了品牌色，accent 家族缺失。status 文字 accent 用深綠 #46731C 而非品牌色 #8CDC47，因 #8CDC47 對白僅 1.69:1；#46731C 在白底 5.63:1、canvas 5.30:1、sunken 4.93:1、soft #FFF3E0 5.13:1，白字按鈕 5.63:1，皆過 AA；hover／active #3F6B12、按鈕 active #355A0F（白字 8.01:1）。注意：初選 #4A7A1E 白底雖 5.13:1、但 sunken 只有 4.49:1，過不了 per-brand 檢查，已加深一階為 #46731C。焦點環用 #52921C（對白 3.83:1、對 sunken 3.35:1，過非文字 3:1）。深色 accent #A8E063（對深色 canvas 11.76:1）、hover #BBE785、active 即品牌色 #8CDC47。h 文字 accent 用深品紅 #BD00B2（白底 5.52:1、canvas 5.19:1、sunken 4.83:1、soft 5.03:1），品牌色 #FF61F6 對白僅 2.53:1；hover／active #A9009F、按鈕 active #94008C；焦點環 #E600D8（對白 3.92:1、對 sunken 3.43:1）；深色 accent #FF6EF7（對深色 canvas 7.68:1）、hover #FF97F9、active 即品牌色 #FF61F6。merch 文字 accent 直接用品牌色 #584CCC（白底 6.32:1、canvas 5.95:1、sunken 5.53:1，同 auth 做法，品牌色本身已過 AA）；hover／active #493CC7、按鈕 active #4235BA；焦點環亦用品牌色；深色 accent #A8A2E4（對深色 canvas 7.79:1）、hover #C6C2ED、active #928ADD（品牌色 #584CCC 在深色底只有 2.89:1，不可用作深色 active）。全部數值先以腳本驗算、再由 validate.mjs 與 token-consumption smoke 複驗。語意色與其他站品牌色不動。注意：status 站本身須重釘到新版，線上站才能看到綠色配件；h／merch 尚未遷移，改了不影響任何線上站。

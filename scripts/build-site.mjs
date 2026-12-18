@@ -25,7 +25,7 @@ export function buildSite() {
   const out = `<!-- chi-system base.html — 生成物，DO NOT EDIT。由 scripts/build-site.mjs 從 templates/base.template.html ＋ components/*/*.html 組裝。版本 v${VERSION}。 -->\n${base}`;
   writeFileSync(path.join(ROOT, 'templates', 'base.html'), out);
 
-  const order = ['header', 'footer', 'sidebar', 'button', 'icon', 'base'];
+  const order = ['header', 'footer', 'sidebar', 'button', 'icon', 'advanced', 'base'];
   let css = `/* chi-system components.css — 生成物，DO NOT EDIT。由 scripts/build-site.mjs 串接 components/<元件>/*.css 產生。順序：${order.join('、')}。 */\n`;
   for (const name of order) {
     const files = readdirSync(path.join(ROOT, 'components', name)).filter((f) => f.endsWith('.css'));
@@ -38,6 +38,7 @@ export function buildSite() {
   writeFileSync(path.join(ROOT, 'dist', 'tabs.js'), readFileSync(path.join(ROOT, 'components', 'tabs', 'tabs.js'), 'utf8'));
   writeFileSync(path.join(ROOT, 'dist', 'dialog.js'), readFileSync(path.join(ROOT, 'components', 'dialog', 'dialog.js'), 'utf8'));
   writeFileSync(path.join(ROOT, 'dist', 'icon.js'), readFileSync(path.join(ROOT, 'components', 'icon', 'icon.js'), 'utf8'));
+  writeFileSync(path.join(ROOT, 'dist', 'menu.js'), readFileSync(path.join(ROOT, 'components', 'menu', 'menu.js'), 'utf8'));
   // 預覽頁的網站清單也是生成物：由 sites/*.json 產生，預覽頁不得寫死站清單。
   const sites = readdirSync(path.join(ROOT, 'sites'))
     .filter((f) => f.endsWith('.json'))
@@ -90,7 +91,8 @@ export function buildSite() {
       .replaceAll('../dist/theme.js', '../../theme.js')
       .replaceAll('../dist/sidebar.js', '../../sidebar.js')
       .replaceAll('../dist/tabs.js', '../../tabs.js')
-      .replaceAll('../dist/dialog.js', '../../dialog.js');
+      .replaceAll('../dist/dialog.js', '../../dialog.js')
+      .replaceAll('../dist/menu.js', '../../menu.js');
     const htmlWithoutComments = html.replace(/<!--[\s\S]*?-->/g, '');
     if (/\{\{[^}]+\}\}/.test(htmlWithoutComments)) throw new Error('網站輸出仍有未填 placeholder：' + site.id);
     const siteDir = path.join(outputRoot, site.id);

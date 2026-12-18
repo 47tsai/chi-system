@@ -14,7 +14,7 @@
     "ghost": {
       "background": {
         "$type": "color",
-        "$value": "{color.surface}"
+        "$value": "{color.transparent}"
       },
       "text": {
         "$type": "color",
@@ -42,7 +42,7 @@
     "secondary": {
       "background": {
         "$type": "color",
-        "$value": "{color.surface-sunken}"
+        "$value": "{color.panel}"
       },
       "text": {
         "$type": "color",
@@ -53,7 +53,7 @@
   "sidebar": {
     "background": {
       "$type": "color",
-      "$value": "{color.surface}"
+      "$value": "{color.panel-strong}"
     },
     "text-active": {
       "$type": "color",
@@ -216,6 +216,96 @@
     "logo-size": {
       "$type": "dimension",
       "$value": "32px"
+    }
+  },
+  "advanced": {
+    "hamburger-width": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "hamburger-height": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "hamburger-line": {
+      "$type": "dimension",
+      "$value": "2.5px"
+    },
+    "hamburger-gap": {
+      "$type": "dimension",
+      "$value": "7px"
+    },
+    "menu-radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "menu-link-size": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "search-radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "kbd-radius": {
+      "$type": "dimension",
+      "$value": "5px"
+    },
+    "chip-radius": {
+      "$type": "dimension",
+      "$value": "{radius.tile}"
+    },
+    "link-card-radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "favicon-size": {
+      "$type": "dimension",
+      "$value": "46px"
+    },
+    "favicon-radius": {
+      "$type": "dimension",
+      "$value": "11px"
+    },
+    "stat-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}"
+    },
+    "grid-card-radius": {
+      "$type": "dimension",
+      "$value": "{radius.grid}"
+    },
+    "thumb-height": {
+      "$type": "dimension",
+      "$value": "84px"
+    },
+    "watermark-size": {
+      "$type": "dimension",
+      "$value": "190px"
+    },
+    "watermark-stroke": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "cut-corner": {
+      "$type": "dimension",
+      "$value": "14px"
+    },
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "no-width": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "tile-size": {
+      "$type": "dimension",
+      "$value": "38px"
+    },
+    "hidden-opacity": {
+      "$type": "number",
+      "$value": "0"
     }
   }
 }

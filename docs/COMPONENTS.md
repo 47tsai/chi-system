@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/components.css">
 <script src="/tabs.js" defer></script>
 <script src="/dialog.js" defer></script>
+<script src="/menu.js" defer></script>
 ```
 
 以上是 Header 版式。Sidebar 版式需在 `<head>` 中、樣式表之前同步載入 Sidebar Runtime，並以 script attribute 指定唯一的站點收合 key：
@@ -48,6 +49,7 @@ Theme 必須先於 Sidebar；兩者皆同步載入且早於樣式表，避免首
 | Dialog | `components/base/base.css`、`components/dialog/dialog.js` | 需要暫時聚焦的任務 | 原生 dialog、aria-labelledby、開啟／關閉與焦點返回契約 |
 | Data states | `components/base/base.css` | Loading、Empty、Error、Success | 使用 status／alert 語意；狀態標題與說明清楚可讀 |
 | Icon | `components/icon/` | 內嵌 SVG 圖示（取代 Font Awesome CDN） | `chiIcon()` 回傳 inline svg；未知名稱回傳 fallback，不拋錯 |
+| Advanced | `components/advanced/`、`components/menu/menu.js` | 進階版 hero／搜尋／標籤／連結卡／統計／清單／卡片格／漢堡選單 | 規格見 `docs/ADVANCED.md`；漢堡三根等長細線、中間點綴色、無框 |
 
 ## Runtime JavaScript API
 
@@ -208,6 +210,31 @@ Badge 修飾短狀態，使用 `chi-badge--success|warning|danger|info`。資料
 ```
 
 由 `dialog.js` 管理 `showModal()`、初始焦點與關閉後焦點返回。可用 `data-chi-dialog-initial-focus` 指定初始焦點，或在 dialog 上加 `data-chi-dialog-backdrop-close` 啟用背景點擊關閉。焦點限制、Escape 關閉與背景 inert 由原生 modal `<dialog>` 提供，不要自行再加一套焦點陷阱。每個 Dialog 都必須有唯一 ID，並以 `aria-labelledby` 指向對話框內可見標題。
+
+## Advanced（進階版）
+
+完整規格見 [`docs/ADVANCED.md`](ADVANCED.md)。常用形狀：
+
+```html
+<section class="chi-hero">
+  <div class="chi-watermark" aria-hidden="true">C</div>
+  <div class="chi-eyebrow chi-eyebrow--tech">副標</div>
+  <h1 class="chi-display">標題</h1>
+  <p class="chi-hero__sub">內文</p>
+</section>
+<button class="chi-hamburger" type="button" data-chi-menu-toggle
+  aria-controls="chi-menu" aria-expanded="false" aria-label="選單"><i></i><i></i><i></i></button>
+<nav class="chi-menu" id="chi-menu" aria-label="選單">
+  <a href="#" aria-current="page"><span class="chi-menu__no">01</span>連結一</a>
+  <a href="#"><span class="chi-menu__no">02</span>連結二</a>
+</nav>
+<div class="chi-search"><span aria-hidden="true">⌕</span>
+  <label>搜尋 <input type="search" placeholder="內文"></label>
+  <kbd class="chi-kbd">⌘</kbd><kbd class="chi-kbd">K</kbd></div>
+```
+
+Menu Runtime 公開 API：`ChiMenu.bind()`（動態插入後呼叫；一般頁面自動初始化）。
+密度以根元素 `data-chi-density="showcase|tool|data"` 切換（另有舊 `compact` 相容）。
 
 ## 驗收與變更
 

@@ -21,7 +21,7 @@
   height: 100vh;
   height: 100dvh; /* 手機瀏覽器網址列收放時跟著實際可視高度走，抽屜底部的切換鈕才不會被推出畫面；100vh 為舊瀏覽器 fallback。 */
   background: var(--chi-sidebar-background);
-  border-right: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-right: var(--chi-base-border-default-width) solid var(--chi-color-line);
   transform: translateX(-100%);
   transition: transform var(--chi-duration-base) ease;
 }
@@ -49,7 +49,7 @@ html.chi-sidebar-open body {
   gap: var(--chi-space-2);
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-2) 0 var(--chi-space-4);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
   box-shadow: inset 0 var(--chi-base-border-accent-offset) 0 var(--chi-color-brand);
   flex: 0 0 auto;
 }
@@ -60,7 +60,7 @@ html.chi-sidebar-open body {
   color: var(--chi-color-text-primary);
   text-decoration: none;
   font-size: var(--chi-font-size-label);
-  font-weight: var(--chi-font-weight-label);
+  font-weight: var(--chi-font-weight-display);
   line-height: var(--chi-font-line-height-label);
   min-width: 0;
 }
@@ -91,10 +91,10 @@ html.chi-sidebar-open body {
   min-width: var(--chi-size-touch-min);
   min-height: var(--chi-size-touch-min);
   padding: 0;
-  background: var(--chi-color-surface);
+  background: transparent;
   color: var(--chi-color-text-primary);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-md);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-tile);
   cursor: pointer;
   flex: 0 0 auto;
 }
@@ -120,7 +120,8 @@ html.chi-sidebar-open body {
   padding: 0 var(--chi-space-2);
   color: var(--chi-color-text-secondary);
   text-decoration: none;
-  border-radius: var(--chi-radius-md);
+  border-radius: var(--chi-radius-tile);
+  font-weight: var(--chi-font-weight-label);
 }
 .chi-sidebar__nav a[aria-current="page"] {
   color: var(--chi-sidebar-text-active);
@@ -145,8 +146,8 @@ html.chi-sidebar-open body {
   gap: var(--chi-space-2);
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  background: var(--chi-color-panel);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
 }
 .chi-mobile-header .chi-sidebar__trigger {
   margin-left: calc(var(--chi-space-2) * -1);

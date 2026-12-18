@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../dist/components.css">
 <script src="../dist/tabs.js" defer></script>
 <script src="../dist/dialog.js" defer></script>
+<script src="../dist/menu.js" defer></script>
 </head>
 <body>
 <!-- 版式由 data-chi-layout 一個屬性決定：header（預設）或 sidebar；同一份模板，不另開第二份。 -->
@@ -24,13 +25,17 @@
 <!-- chi-component:sidebar -->
 <div class="chi-content">
 <div class="chi-mobile-header">
-<button class="chi-sidebar__trigger" type="button" data-chi-sidebar-toggle aria-controls="chi-sidebar" aria-expanded="false" aria-label="開啟導覽選單" title="開啟導覽選單">☰</button>
+<button class="chi-sidebar__trigger chi-hamburger" type="button" data-chi-sidebar-toggle aria-controls="chi-sidebar" aria-expanded="false" aria-label="開啟導覽選單" title="開啟導覽選單"><i></i><i></i><i></i></button>
 <span class="chi-header__name">{{site.name}}</span>
 </div>
 <!-- chi-component:header -->
 <main class="chi-main">
-<h1>標題</h1>
-<p>內文</p>
+<section class="chi-hero">
+<div class="chi-watermark" aria-hidden="true">C</div>
+<div class="chi-eyebrow chi-eyebrow--tech">副標</div>
+<h1 class="chi-display">標題</h1>
+<p class="chi-hero__sub">內文</p>
+</section>
 <!-- chi-component:button -->
 </main>
 <!-- chi-component:footer -->

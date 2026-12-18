@@ -5,9 +5,8 @@
   justify-content: space-between;
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  box-shadow: inset 0 var(--chi-base-border-accent-offset) 0 var(--chi-color-brand);
+  background: var(--chi-color-panel);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
 }
 .chi-header__brand {
   display: flex;
@@ -16,7 +15,8 @@
   color: var(--chi-color-text-primary);
   text-decoration: none;
   font-size: var(--chi-font-size-label);
-  font-weight: var(--chi-font-weight-label);
+  font-weight: var(--chi-font-weight-display);
+  letter-spacing: var(--chi-font-tracking-section);
   line-height: var(--chi-font-line-height-label);
 }
 .chi-header__logo {
@@ -45,10 +45,10 @@
   min-width: var(--chi-size-touch-min);
   min-height: var(--chi-size-touch-min);
   padding: 0 var(--chi-space-2);
-  background: var(--chi-color-surface);
+  background: transparent;
   color: var(--chi-color-text-primary);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-md);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-tile);
   cursor: pointer;
 }
 .chi-header__theme:focus-visible {
@@ -62,11 +62,11 @@
 }
 .chi-subnav {
   display: flex;
-  gap: var(--chi-space-4);
+  gap: var(--chi-space-5);
   align-items: center;
   padding: var(--chi-space-2) var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  background: transparent;
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
   overflow-x: auto;
 }
 .chi-subnav:empty {
@@ -76,8 +76,28 @@
   color: var(--chi-color-text-secondary);
   text-decoration: none;
   white-space: nowrap;
+  font-weight: var(--chi-font-weight-label);
+  padding-bottom: var(--chi-space-1);
+  border-bottom: var(--chi-base-tabs-indicator-width) solid transparent;
 }
 .chi-subnav a[aria-current="page"] {
-  color: var(--chi-color-accent);
-  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-accent-tech);
+  font-weight: var(--chi-font-weight-card-title);
+  border-bottom-color: var(--chi-color-accent-tech);
+}
+/* 進階版：手機寬度導覽收進漢堡下拉（規格 §5.1／§5.2），桌面維持副導覽列。
+   行動優先：預設手機版，min-width 768px 切桌面（斷點定案，不用反向寫法）。 */
+.chi-header { position: relative; }
+.chi-subnav { display: none; }
+.chi-header__menu {
+  position: absolute;
+  top: calc(100% + var(--chi-space-2));
+  left: var(--chi-space-4);
+  right: var(--chi-space-4);
+  z-index: 50;
+}
+@media (min-width: 768px) {
+  .chi-subnav { display: flex; }
+  .chi-header .chi-header__menu-btn { display: none; }
+  .chi-header .chi-header__menu { display: none; }
 }

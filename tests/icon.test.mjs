@@ -143,6 +143,6 @@ test('icon.css sizes inline svg in em, keeps currentColor, and fills the sidebar
 });
 
 test('build wires icon into the CSS order before base and copies icon.js to dist', () => {
-  assert.match(buildSite, /const order = \['header', 'footer', 'sidebar', 'button', 'icon', 'base'\]/);
+  assert.match(buildSite, /const order = \['header', 'footer', 'sidebar', 'button', 'icon', 'advanced', 'base'\]/);
   assert.match(buildSite, /writeFileSync\(path\.join\(ROOT, 'dist', 'icon\.js'\), readFileSync\(path\.join\(ROOT, 'components', 'icon', 'icon\.js'\), 'utf8'\)\)/);
 });

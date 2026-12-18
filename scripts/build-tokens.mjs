@@ -84,6 +84,7 @@ export function buildTokens() {
   // fg 2026-11-16，兩站配件跟主題色走），其餘站只出品牌色。
   const OVERRIDE_KEYS = [
     'color.accent', 'color.accent-hover', 'color.accent-active', 'color.focus-ring',
+    'color.accent-tech', 'color.watermark',
     'button.primary.background', 'button.primary.background-hover', 'button.primary.background-active',
     'sidebar.text-active',
   ];
@@ -118,7 +119,7 @@ export function buildTokens() {
   }
   for (const [id, { light, dark }] of Object.entries(brandOverrides).sort()) {
     if (Object.keys(light).length) {
-      css += `\n${cssBlock(`[data-chi-brand="${id}"]`, light)}`;
+      css += `\n${cssBlock(`[data-chi-brand="${id}"]:not([data-chi-theme="dark"])`, light)}`;
     }
     if (Object.keys(dark).length) {
       css += `\n${cssBlock(`[data-chi-theme="dark"][data-chi-brand="${id}"]`, dark)}`;
@@ -132,6 +133,10 @@ export function buildTokens() {
   css += `  --chi-duration: var(--chi-duration-base);\n}\n`;
   // 緊湊密度：舊 tokens.css 已驗證的值（來源：chi-system-old tokens.css）
   css += `\n[data-chi-density="compact"] {\n  --chi-space-section: 32px;\n  --chi-space-group: 16px;\n  --chi-space-item: 12px;\n  --chi-size-control: var(--chi-size-control-compact);\n  --chi-size-list-row: var(--chi-size-list-row-compact);\n}\n`;
+  // 進階版三種密度（規格 §6）：只動字級階與間距，token 與元件形狀不變。
+  css += `\n[data-chi-density="showcase"] {\n  --chi-space-section: 64px;\n  --chi-font-size-page-title: var(--chi-font-size-display);\n}\n`;
+  css += `\n[data-chi-density="tool"] {\n  --chi-space-section: 40px;\n  --chi-font-size-page-title: 44px;\n}\n`;
+  css += `\n[data-chi-density="data"] {\n  --chi-space-section: 32px;\n  --chi-space-group: 16px;\n  --chi-font-size-page-title: 36px;\n  --chi-size-list-row: var(--chi-size-list-row-compact);\n}\n`;
   mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
   writeFileSync(path.join(ROOT, 'dist', 'tokens.css'), css);
   return { lightCount: Object.keys(lightVars).length, darkOverrides: Object.keys(darkOverrides).length, brands, brandOverrides, resolvedLight, resolvedDark };

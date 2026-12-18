@@ -55,5 +55,5 @@ npm run check     # build + validate + 新站整合 + unit tests + browser inter
 
 ## 版本
 
-SemVer，見 [CHANGELOG.md](CHANGELOG.md)。v1.0.0 為第一個正式版。
+SemVer，見 [CHANGELOG.md](CHANGELOG.md)。v2.0.0 為進階版設計語言（規格見 [docs/ADVANCED.md](docs/ADVANCED.md)）；各站釘版引用，升版逐站重釘。
 舊版在 [chi-system-old](https://github.com/47tsai/chi-system-old)（唯讀封存，不再改動）。

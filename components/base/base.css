@@ -322,17 +322,17 @@
 
 /* selected：底線、字重與顏色並行，不只靠顏色（SPEC.md 7.7） */
 .chi-tab[aria-selected="true"] {
-  color: var(--chi-color-text-primary);
-  font-weight: var(--chi-font-weight-section-title);
-  border-bottom-color: var(--chi-color-accent);
+  color: var(--chi-color-accent-tech);
+  font-weight: var(--chi-font-weight-card-title);
+  border-bottom-color: var(--chi-color-accent-tech);
 }
 
 /* ---------- 卡片 ---------- */
 
 .chi-card {
-  background-color: var(--chi-color-surface);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-lg);
+  background-color: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-card);
   padding: var(--chi-space-5);
   box-shadow: var(--chi-shadow-whisper);
 }
@@ -368,8 +368,7 @@
 }
 
 .chi-card--clickable:hover {
-  border-color: var(--chi-color-border-strong);
-  box-shadow: var(--chi-shadow-raised);
+  border-color: var(--chi-color-brand);
 }
 
 /* ---------- 清單與表格 ---------- */
@@ -378,9 +377,9 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  background-color: var(--chi-color-surface);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-lg);
+  background-color: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-panel);
   overflow: hidden;
 }
 
@@ -390,8 +389,9 @@
   gap: var(--chi-space-3);
   min-height: var(--chi-size-list-row);
   padding: var(--chi-space-2) var(--chi-space-4);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line-soft);
   color: var(--chi-color-text-primary);
+  font-weight: var(--chi-font-weight-label);
 }
 
 .chi-list__item:last-child {
@@ -461,6 +461,7 @@
 /* ---------- 徽章與狀態 ---------- */
 
 .chi-badge {
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
   display: inline-flex;
   align-items: center;
   gap: var(--chi-space-1);
@@ -616,11 +617,16 @@
 /* ---------- 文件基礎（v2 新增，舊 repo 沒有 body 樣式） ---------- */
 body {
   margin: 0;
-  background: var(--chi-color-canvas);
+  background-color: var(--chi-color-canvas);
+  background-image:
+    linear-gradient(var(--chi-color-grid-line) var(--chi-base-border-default-width), transparent var(--chi-base-border-default-width)),
+    linear-gradient(90deg, var(--chi-color-grid-line) var(--chi-base-border-default-width), transparent var(--chi-base-border-default-width));
+  background-size: var(--chi-layout-grid-size) var(--chi-layout-grid-size);
   color: var(--chi-color-text-primary);
   font-family: var(--chi-font-sans);
   font-size: var(--chi-font-size-body);
   line-height: var(--chi-font-line-height-body);
+  font-variant-numeric: tabular-nums;
 }
 a {
   color: var(--chi-color-accent);
@@ -631,12 +637,14 @@ a {
   padding: var(--chi-space-5) var(--chi-space-4);
 }
 .chi-main h1 {
+  letter-spacing: var(--chi-font-tracking-display);
   font-size: var(--chi-font-size-page-title);
   line-height: var(--chi-font-line-height-page-title);
   font-weight: var(--chi-font-weight-page-title);
   margin: 0 0 var(--chi-space-4);
 }
 .chi-main h2 {
+  letter-spacing: var(--chi-font-tracking-section);
   font-size: var(--chi-font-size-section-title);
   line-height: var(--chi-font-line-height-section-title);
   font-weight: var(--chi-font-weight-section-title);

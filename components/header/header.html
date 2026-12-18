@@ -13,6 +13,8 @@
     <button class="chi-header__theme" type="button" data-chi-theme-toggle aria-label="切換主題" title="切換主題">
       <span aria-hidden="true" data-chi-theme-icon>◐</span>
     </button>
+    <button class="chi-hamburger chi-header__menu-btn" type="button" data-chi-menu-toggle aria-controls="chi-header-menu" aria-expanded="false" aria-label="選單"><i></i><i></i><i></i></button>
   </div>
+  <nav class="chi-menu chi-header__menu" id="chi-header-menu" aria-label="選單">{{slots.subnav}}</nav>
 </header>
 <nav class="chi-subnav" aria-label="本站導覽">{{slots.subnav}}</nav>

@@ -1,4 +1,4 @@
-# CHI Design System — SPEC v1.0.0
+# CHI Design System — SPEC v2.0.0
 
 > 唯一規範。本文件是 chi-system 的準則；數值只在 tokens/*.tokens.json，
 > 設計理由只在 Token 的 `$description` 與本文件原則節，不另開文件。
@@ -108,6 +108,26 @@ Foundations（原則）→ Tokens（數值）→ Components（元件）→ Patte
   可選 `data-chi-dialog-initial-focus`、`autofocus` 與 `data-chi-dialog-backdrop-close`。
   Runtime 來源為 `components/dialog/dialog.js`，建置後輸出 `dist/dialog.js`；設定初始焦點並於 close 後返回觸發處；焦點限制、Escape 與背景 inert 由原生 modal dialog 提供。
   日期選擇、檔案上傳、滑桿等未列入基礎示例表的元件，使用前須另行定義。
+
+## 6A. 進階版設計語言（v2.0.0，齊 2026-12-18 確認）
+
+完整規格見 `docs/ADVANCED.md`。一句話：miHoYo 的科技感骨幹，裝上工具站的
+密度紀律——深色網格底、巨大白字、單一淺藍點綴、菱形浮水印，內頁掃讀不讓步。
+九個參考只借原則與手法，不複製官方素材、角色、logo、字體。
+
+- 顏色職務：站色＝身分與選中態，淺藍 `#6FD3F2`＝深色科技點綴，
+  金＝只給關鍵數字，語意色＝狀態；職務不混用。淺色點綴職務交給站色。
+- 母題：40px 網格底、浮水印菱形 C（每頁最多一組、只在 hero）、切角按鈕、
+  膠囊標籤、選中底線、圓角階梯 10／12／14／16／18、髮絲邊框。
+- 漢堡選單齊調定版：三根等長細線、中間點綴色、無框、深色下拉大字加編號；
+  miHoYo 白色抽屜版已否決，不得採用。
+- 三種密度：展示／工具／數據（`data-chi-density="showcase|tool|data"`），
+  只動字級階與間距；chi-auth 用克制版，chi 個人站只換 icon。
+- canvas 色值為過 AA 微調：淺 `#F6F8FA`、深階梯整體壓暗（canvas `#141C24`、
+  panel `#1A222B`、raised `#1B232C`），使語意色在面板上也 ≥4.5:1（規格原值
+  canvas `#1E262E`＋半透明 panel 使語意色對 panel 僅約 4.0:1）。
+- 深色主按鈕用淺藍底深字，站色退到 logo 與選中態；淺色主按鈕用站色系。
+  chi-auth 品牌色維持既有 `#175DDC`，不因進階版更動。
 
 ## 7. 元件展示與使用文件
 

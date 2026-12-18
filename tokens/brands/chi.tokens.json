@@ -1,9 +1,1 @@
-{
-  "$description": "chi 品牌檔 — 只寫別名，不寫原始值。",
-  "color": {
-    "brand": {
-      "$type": "color",
-      "$value": "{color.blue.500}"
-    }
-  }
-}
+{"$description":"chi 品牌檔 — 只寫別名，不寫原始值。","color":{"brand":{"$type":"color","$value":"{color.blue.500}"},"accent-tech":{"$type":"color","$value":"{color.accent.light}"},"watermark":{"$type":"color","$value":"#4A88FC21"}}}

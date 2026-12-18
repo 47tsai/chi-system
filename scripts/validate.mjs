@@ -413,7 +413,7 @@ for (const site of siteRecords) {
   if (!output.includes('data-chi-layout="' + expectedLayout + '"')) {
     fail('網站建置輸出未套用版式：' + site.id + ' expected=' + expectedLayout);
   }
-  for (const asset of ['../../tokens.css', '../../components.css', '../../theme.js', '../../sidebar.js', '../../tabs.js', '../../dialog.js']) {
+  for (const asset of ['../../tokens.css', '../../components.css', '../../theme.js', '../../sidebar.js', '../../tabs.js', '../../dialog.js', '../../menu.js']) {
     if (!output.includes(asset)) fail('網站建置輸出缺少共用資產路徑：' + site.id + ' ' + asset);
     const resolved = path.resolve(ROOT, 'dist', 'sites', site.id, asset);
     if (!resolved.startsWith(path.join(ROOT, 'dist') + path.sep) || !existsSync(resolved)) fail('網站建置輸出引用不存在或越界的共用資產：' + site.id + ' ' + asset);
@@ -435,7 +435,7 @@ function collectDistFiles(directory, prefix = '') {
   });
 }
 const expectedDistFiles = new Set([
-  'components.css', 'dialog.js', 'icon.js', 'sidebar.js', 'tabs.js', 'theme.js', 'tokens.css',
+  'components.css', 'dialog.js', 'icon.js', 'menu.js', 'sidebar.js', 'tabs.js', 'theme.js', 'tokens.css',
   ...siteRecords.map((site) => 'sites/' + site.id + '/index.html'),
   ...siteRecords.flatMap((site) => [site.logoLight, site.logoDark]),
 ]);
