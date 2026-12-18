@@ -90,8 +90,8 @@ try {
           return {
             button: { background:style('.chi-btn--primary','background-color'), token:token('--chi-button-primary-background'), hover:token('--chi-button-primary-background-hover'), active:token('--chi-button-primary-background-active') },
             field: { border:style('.chi-input','border-top-color'), hover:token('--chi-color-text-muted'), focus:token('--chi-color-accent'), danger:token('--chi-color-danger'), disabled:token('--chi-color-surface-sunken') },
-            tabs: { selected:token('--chi-color-accent'), text:token('--chi-color-text-primary'), disabled:token('--chi-color-text-disabled') },
-            surfaces: { sunken:token('--chi-color-surface-sunken'), border:token('--chi-color-border-strong'), raised:token('--chi-color-surface-raised'), backdrop:token('--chi-color-backdrop') },
+            tabs: { selected:token('--chi-color-accent-tech'), text:token('--chi-color-text-primary'), disabled:token('--chi-color-text-disabled') },
+            surfaces: { sunken:token('--chi-color-surface-sunken'), border:token('--chi-color-brand'), raised:token('--chi-color-surface-raised'), backdrop:token('--chi-color-backdrop') },
             status: { accent:token('--chi-color-accent'), success:token('--chi-color-success'), warning:token('--chi-color-warning'), danger:token('--chi-color-danger'), info:token('--chi-color-info'), muted:token('--chi-color-text-muted'), primary:token('--chi-color-text-primary'), disabledText:token('--chi-color-text-disabled') },
           };
         })()`);
@@ -134,7 +134,7 @@ try {
         const tabHover = await evaluate("getComputedStyle(document.querySelector('.chi-tab:not([disabled])')).color");
         checks.tabHoverUsesPrimaryText = tabHover === baseline.tabs.text;
         const selectedTabBorder = await evaluate("getComputedStyle(document.querySelector('.chi-tab[aria-selected=true]')).borderBottomColor");
-        checks.selectedTabUsesAccent = selectedTabBorder === baseline.tabs.selected;
+        checks.selectedTabUsesTechAccent = selectedTabBorder === baseline.tabs.selected;
         const disabledTabColor = await evaluate("getComputedStyle(document.querySelector('.chi-tab[disabled]')).color");
         checks.disabledTabUsesToken = disabledTabColor === baseline.tabs.disabled;
         await evaluate('document.body.focus()');
@@ -142,7 +142,7 @@ try {
         await hover('.chi-card--clickable');
         await new Promise((resolve) => setTimeout(resolve, 220));
         const cardHover = await evaluate("getComputedStyle(document.querySelector('.chi-card--clickable')).borderTopColor");
-        checks.cardHoverUsesStrongBorder = cardHover === baseline.surfaces.border;
+        checks.cardHoverUsesBrandBorder = cardHover === baseline.surfaces.border;
         await hover('.chi-list__item--clickable');
         await new Promise((resolve) => setTimeout(resolve, 220));
         const listHover = await evaluate("getComputedStyle(document.querySelector('.chi-list__item--clickable')).backgroundColor");
