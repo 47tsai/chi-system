@@ -226,6 +226,9 @@ try {
 
 console.log(`Playwright cross-browser smoke: site shell ${passed}/${engines.length * sites.length * viewports.length}, component showcase ${showcaseJourneysPassed}/${engines.length * sites.length * viewports.length} journeys passed; axe-core site ${axeAuditsPassed}/${engines.length * sites.length * viewports.length * 2}, showcase ${showcaseAxeAuditsPassed}/${engines.length * sites.length * viewports.length * 3} audits passed.`);
 if (failures.length) {
-  for (const failure of failures) console.error(JSON.stringify(failure));
+  for (const failure of failures) {
+    console.error(JSON.stringify(failure));
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::${JSON.stringify(failure).slice(0, 900)}`);
+  }
   process.exitCode = 1;
 }
