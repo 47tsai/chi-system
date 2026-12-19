@@ -99,8 +99,24 @@ npm run build              # 依該 Tag 重建 dist
 
 ### 重釘步驟
 
-1. 更新本站 `release.json`：`chiSystemVersion` 改為新 tag 的版本，
-   `chiSystemCommit` 改為該 tag 的完整 commit（`git rev-list -n 1 vX.Y.Z` 可查）。
+1. 在 chi-system clone 切到新 tag（`git checkout vX.Y.Z`），跑同步腳本把
+   本站引用的 `dist` 子集逐字複製進本站 vendored 目錄，並更新本站
+   `release.json` 的 `chiSystemVersion`／`chiSystemCommit`（本站自己的
+   `version` 與檔案格式不動）：
+
+   ```bash
+   node /path/to/chi-system/scripts/sync-site.mjs --site <站 id> --target /path/to/<本站 repo>
+   # 先看差異不寫檔：加 --dry-run；CI 檢查是否待同步：加 --check（有差異 exit 1）
+   ```
+
+   腳本內建站設定（vendored 目錄、`release.json` 位置、引用子集）：
+   nav、fg、merch、status、substracker；未登錄的站自動偵測既有
+   vendored 目錄與子集，或用 `--vendored-dir`／`--release`／`--files`
+   明確指定。子集以外的檔案（例如 vendored 目錄內的 README）不動；
+   `dist` 有未提交變更時腳本會擋下，避免複本與 pin commit 對不上。
+   手動重釘時等效步驟：`chiSystemVersion` 改為新 tag 的版本，
+   `chiSystemCommit` 改為該 tag 的完整 commit（`git rev-list -n 1 vX.Y.Z`
+   可查），再把子集檔案逐字複製過去。
 2. 依新版 chi-system 重新建置本站。
 3. 跑本站 validate（例如 fg 的 `validate-site`）與本站 CI，全綠才算通過。
 4. 部署後線上回讀本站 `version.json`，核對 `chiSystemVersion`／
