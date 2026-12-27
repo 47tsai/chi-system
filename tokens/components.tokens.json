@@ -288,6 +288,7 @@
       "$value": "2px"
     },
     "cut-corner": {
+      "$description": "廢棄（v2.1.0，齊 2026-12-27 定案按鈕改小圓角 6px）：不再被任何元件引用，保留至下一個 major 版移除。",
       "$type": "dimension",
       "$value": "14px"
     },

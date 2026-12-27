@@ -228,7 +228,10 @@ const cssSources = cssFiles.map((file) => [file, stripComments(readFileSync(file
 const componentCss = readdirSync(path.join(ROOT, 'components'), { recursive: true })
   .filter((file) => file.endsWith('.css'))
   .map((file) => stripComments(readFileSync(path.join(ROOT, 'components', file), 'utf8'))).join('\n');
-for (const name of Object.keys(tokenSource('components.tokens.json'))) {
+for (const [name, token] of Object.entries(tokenSource('components.tokens.json'))) {
+  // 廢棄 Token（$description 以「廢棄」開頭）依 RELEASE.md §1 在 minor 版保留、
+  // major 版才移除，期間不要求元件 CSS 引用。
+  if (typeof token.$description === 'string' && token.$description.startsWith('廢棄')) continue;
   const variable = `var(--chi-${name.replaceAll('.', '-')})`;
   if (!componentCss.includes(variable)) fail(`元件 Token 未被任何元件 CSS 使用：${name}`);
 }

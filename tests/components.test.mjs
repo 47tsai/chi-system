@@ -36,6 +36,15 @@ test('Button disabled state remains visually stable across hover and active', ()
   assert.ok(buttonCss.includes('.chi-btn:focus-visible'));
 });
 
+test('Button shape is small radius 6px with no cut-corner clip-path (齊 2026-12-27 定案 E)', () => {
+  assert.ok(buttonCss.includes('border-radius: var(--chi-radius-sm);'));
+  assert.ok(!buttonCss.includes('clip-path'));
+  const tokensCss = read('../dist/tokens.css');
+  assert.ok(tokensCss.includes('--chi-radius-sm: 6px;'));
+  const componentsCss = read('../dist/components.css');
+  assert.ok(!componentsCss.includes('clip-path'));
+});
+
 test('Header and Sidebar controls use native button semantics and named navigation', () => {
   for (const [name, source, nav] of [
     ['Header', headerHtml, '<nav class="chi-subnav" aria-label="本站導覽">'],
