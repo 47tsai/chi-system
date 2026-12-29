@@ -74,7 +74,7 @@ try {
       const release = async (selector) => { const box = await evaluate(`(() => { const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`); await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:box.x,y:box.y,button:'left',clickCount:1}); };
       await send('Page.enable');
       await send('Runtime.enable');
-      await send('Emulation.setDeviceMetricsOverride', {width:1440,height:2200,deviceScaleFactor:1,mobile:false});
+      await send('Emulation.setDeviceMetricsOverride', {width:1440,height:3600,deviceScaleFactor:1,mobile:false});
       const url = `${origin}/preview/components.html?brand=${brand}`;
       await send('Page.navigate', { url });
       await waitFor(async () => evaluate(`document.readyState === 'complete' && !!document.querySelector('.chi-btn--primary') && !!window.ChiTheme`));
