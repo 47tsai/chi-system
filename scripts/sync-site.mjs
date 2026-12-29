@@ -55,6 +55,11 @@ const SITE_CONFIG = {
     release: 'public/release.json',
     files: ['tokens.css', 'components.css', 'theme.js', 'motion.js'],
   },
+  sms: {
+    vendoredDir: 'public/chi-system',
+    release: 'public/release.json',
+    files: ['tokens.css', 'components.css', 'theme.js', 'motion.js'],
+  },
 };
 
 // 自動偵測時依序試的 vendored 目錄位置（目標站 repo 內相對路徑）。
