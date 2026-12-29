@@ -61,6 +61,7 @@ test('switch thumb and tabs use spring easing; sidebar transitions width for lay
   assert.ok(baseCss.includes('transition: transform var(--chi-motion-duration-base) var(--chi-motion-ease-spring);'));
   assert.ok(baseCss.includes('.chi-tab:active:not(:disabled)'));
   assert.ok(sidebarCss.includes('width var(--chi-motion-duration-layout) var(--chi-motion-ease-spring)'));
+  assert.ok(!sidebarCss.includes('transition: background-color'));
 });
 
 test('reduced motion disables motion primitives and number strips', () => {

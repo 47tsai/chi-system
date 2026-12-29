@@ -116,7 +116,7 @@ html.chi-sidebar-open body {
   padding: var(--chi-space-2);
 }
 .chi-sidebar__nav a {
-  transition: background-color var(--chi-motion-duration-base) var(--chi-motion-ease-out), color var(--chi-motion-duration-base) var(--chi-motion-ease-out);
+  /* 不 transition color/background：主題切換要即時，否則 axe 會在過渡中途量到對比不足。 */
   display: flex;
   align-items: center;
   gap: var(--chi-space-2);
