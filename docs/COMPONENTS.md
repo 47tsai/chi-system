@@ -213,15 +213,14 @@ Badge 修飾短狀態，使用 `chi-badge--success|warning|danger|info`。資料
 
 ## Advanced（進階版）
 
-完整規格見 [`docs/ADVANCED.md`](ADVANCED.md)。常用形狀：
+完整規格見 [`docs/ADVANCED.md`](ADVANCED.md)；站頁形狀先看去 AI 味規則
+`SPEC.md` §6B（2026-12-29 定案）：不用英文大寫 eyebrow、解釋性副標與
+巨型展示字，大標題 24–28px、密度收緊、卡片圓角 10px、計數即時算。
+hero／eyebrow／display 元件僅相容保留，站頁禁用。常用形狀：
 
 ```html
-<section class="chi-hero">
-  <div class="chi-watermark" aria-hidden="true">C</div>
-  <div class="chi-eyebrow chi-eyebrow--tech">副標</div>
-  <h1 class="chi-display">標題</h1>
-  <p class="chi-hero__sub">內文</p>
-</section>
+<h1>標題</h1>
+<p>內文</p>
 <button class="chi-hamburger" type="button" data-chi-menu-toggle
   aria-controls="chi-menu" aria-expanded="false" aria-label="選單"><i></i><i></i><i></i></button>
 <nav class="chi-menu" id="chi-menu" aria-label="選單">

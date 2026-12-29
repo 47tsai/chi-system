@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 規格修訂（2026-12-29，齊定案）：去 AI 味規則寫入 `SPEC.md` §6B——禁用英文大寫 eyebrow 與解釋性副標、AI 味說明文案整段不要；大標題 24–28px、密度收緊；卡片／搜尋框圓角 10px＋清楚邊框＋輕陰影、按鈕 6px 不變、不用大藥丸與漸層按鈕；導覽／分類圖示上色、計數實際資料即時算膠囊；卡片去冗餘描述句改小標籤（搜尋仍搜描述）、拿掉假精緻編號；子分類／分頁用分段控制、查看全部用文字連結、分類標題不加彩色圖示底；語意色與站識別色分離配文字／圖示、側欄選取態左側站色直線＋極淡底、漢堡三根等長細線中間站色與標題垂直置中。九站已套版本清單見 §6B，個人站凍結未套。`docs/ADVANCED.md`／`docs/COMPONENTS.md` 同步註明衝突以 §6B 為準，模板 `templates/base.template.html` 拿掉 hero／eyebrow／副標佔位，展示頁標註 hero 元件僅相容保留。本次僅文件與模板佔位修訂，未改 Token 數值與元件 API，版號不 bump（維持 v2.1.0），各站不需重釘、已套的站不受影響。
+
 ## v2.1.0 — 2026-12-27
 
 - 按鈕形狀改小圓角 6px（`--chi-radius-sm`），全站一致：齊 2026-12-27 看示範頁定案 E，方形缺一角的切角形不好看。`components/button/button.css` 拿掉 `clip-path` 切角、`border-radius: 0` 改 6px，主／次／ghost／danger 與 disabled 態一致；選取態（Tabs／導覽底線）不變、無底部粗線殘留。`--chi-advanced-cut-corner` token 標廢棄保留（minor 版只廢棄不移除，待 major 移除），class 名與 runtime API 不變；各站重釘後按鈕外觀換形，須逐站驗收深淺色。本次發版為 v2.1.0（minor）：Unreleased 有新增功能（sync-site）與廢棄標記，依 docs/RELEASE.md §2 判為 minor。
