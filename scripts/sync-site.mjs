@@ -38,7 +38,7 @@ const SITE_CONFIG = {
   fg: {
     vendoredDir: 'site/chi-system',
     release: 'site/release.json',
-    files: ['tokens.css', 'components.css', 'theme.js', 'logo/fg-b.png', 'logo/fg-w.png'],
+    files: ['tokens.css', 'components.css', 'theme.js', 'motion.js', 'logo/fg-b.png', 'logo/fg-w.png'],
   },
   merch: {
     vendoredDir: 'public/chi-system',
@@ -48,7 +48,7 @@ const SITE_CONFIG = {
   status: {
     vendoredDir: 'chi-system',
     release: 'release.json',
-    files: ['tokens.css', 'components.css', 'theme.js', 'icon.js'],
+    files: ['tokens.css', 'components.css', 'theme.js', 'icon.js', 'motion.js'],
   },
   substracker: {
     vendoredDir: 'public/chi-system',
