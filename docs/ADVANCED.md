@@ -153,7 +153,7 @@
 | 髮絲邊框 | 1px `--chi-line` 為主要層次手段；陰影只給浮層（搜尋面板 `0 24px 60px rgba(0,0,0,.45)`、下拉 `0 24px 60px rgba(0,0,0,.5)`） | 一般卡片無陰影；層次靠明度差＋髮絲線（Linear／Stripe 共通） |
 | 紅點徽章 | 紅實心圓點（可加驚嘆號），疊功能格／圖示右上 | 只表「有新東西／待處理」，不用於錯誤狀態（錯誤用語意色標籤） |
 
-動效：duration 三階 120／200／320ms，easing 標準 `cubic-bezier(.2,0,0,1)`；漢堡變 X、抽屜滑入、下拉展開用 200ms；只服務狀態變化與空間關係；`prefers-reduced-motion` 全關。
+動效：以 SPEC §6C 為準（motion token：duration 五階、ease-out／ease-spring、數字滾動、版面讓位、按鈕回彈）；只服務狀態變化與空間關係；`prefers-reduced-motion` 全關。
 
 ---
 

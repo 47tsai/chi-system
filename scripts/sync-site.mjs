@@ -33,7 +33,7 @@ const SITE_CONFIG = {
   nav: {
     vendoredDir: 'chi-system',
     release: 'release.json',
-    files: ['tokens.css', 'components.css', 'theme.js', 'sidebar.js', 'icon.js', 'tabs.js', 'dialog.js'],
+    files: ['tokens.css', 'components.css', 'theme.js', 'sidebar.js', 'icon.js', 'tabs.js', 'dialog.js', 'motion.js'],
   },
   fg: {
     vendoredDir: 'site/chi-system',

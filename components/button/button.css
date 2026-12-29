@@ -12,8 +12,9 @@
   border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
   border-radius: var(--chi-radius-sm);
   cursor: pointer;
-  transition: filter var(--chi-duration-base);
+  transition: filter var(--chi-motion-duration-base) var(--chi-motion-ease-out), transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring);
 }
+.chi-btn:active:not(:disabled) { transform: scale(0.97); }
 .chi-btn:focus-visible {
   outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
   outline-offset: var(--chi-focus-offset);

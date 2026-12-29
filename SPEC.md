@@ -40,7 +40,7 @@ Foundations（原則）→ Tokens（數值）→ Components（元件）→ Patte
 - 三層：primitive → semantic → component。元件只讀 semantic／component，
   絕不讀 primitive、絕不寫 hex。參考：DTCG 2025.10、Material 3、Atlassian。
   `tokens/components.tokens.json` 的每個元件 Token 都必須被元件 CSS 實際使用；`tokens/semantic.tokens.json` 的每個 Semantic Token 都必須被元件 CSS 或元件 Token 別名使用；未使用的 Token 不得保留。
-- 支援型別：color、dimension、duration、fontFamily、fontWeight、number、shadow；number 必須是有限數值，duration 使用 ms 或 s。
+- 支援型別：color、dimension、duration、fontFamily、fontWeight、number、shadow、cubicBezier；number 必須是有限數值，duration 使用 ms 或 s，cubicBezier 使用 `cubic-bezier(x1, y1, x2, y2)`。
 - 原始來源：tokens/*.tokens.json（DTCG 格式，`$value`／`$type` 必填，別名 `{…}`）。
   DTCG 是 Community Group Report，不是 W3C 正式標準，文件裡不稱它為「W3C 標準」。
   生成：scripts/build-tokens.mjs → dist/tokens.css（生成物，禁手改）。
@@ -163,6 +163,28 @@ hero／eyebrow／display 元件保留相容，但站頁不得再用。
   （只動視覺、不碰認證邏輯）；個人站 chi.qzz.io 凍結未套。
 - 本節為規格文件修訂，不改 Token 數值與元件 API，不逼各站重釘；已套的站
   不受影響，新站與新頁面直接照本節做。
+
+## 6C. 動效（齊 2026-12-29 看示範定案，nav 先試點）
+
+只借概念、不導入外部動效庫：三種動效用共用 token 與 vanilla 寫法實作，
+其他站等 nav 試點驗收後再逐站決定，不一次全套。
+
+- Token：`motion.duration-fast/base/slow`（120／200／320ms）、
+  `motion.duration-layout`（420ms，側欄展開／收合與主內容讓位）、
+  `motion.duration-number`（640ms，數字逐位滾動）；曲線
+  `motion.ease-out`（一般狀態變化）與 `motion.ease-spring`
+  （輕微過衝回彈，只給按鈕／開關／分段控制／版面讓位，不做裝飾性彈跳）。
+- 數字滾動：`components/motion/motion.js` 的 `ChiNumber.html(value, {label})`
+  產生逐位欄位（千分位、tabular numbers、外層 aria-label 讀完整數字、欄位
+  aria-hidden）；`ChiNumber.set(el, value)` 位數相同時只改 transform 滾到新值；
+  `[data-chi-number]` 載入自動渲染。計數一律實際資料即時算，不寫死。
+- 版面讓位：Sidebar 桌面收合／展開 transition width，主內容 flex 平滑讓位；
+  共用 primitive `.chi-motion-layout` 給面板改寬類情境，`.chi-motion-fade`
+  給一般狀態淡入淡出。
+- 回彈：Button 維持 6px 小圓角，按下 scale 0.97、放開以 ease-spring 彈回；
+  Switch 拇指與 Tabs／分段控制同曲線。disabled 不得有回彈。
+- `prefers-reduced-motion: reduce` 時全部動效關閉，數字直接顯示格式化值，
+  狀態切換本身不受影響。
 
 ## 7. 元件展示與使用文件
 

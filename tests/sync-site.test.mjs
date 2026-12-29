@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'sync-site.mjs');
 const VERSION = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const HEAD = execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-const NAV_FILES = ['tokens.css', 'components.css', 'theme.js', 'sidebar.js', 'icon.js', 'tabs.js', 'dialog.js'];
+const NAV_FILES = ['tokens.css', 'components.css', 'theme.js', 'sidebar.js', 'icon.js', 'tabs.js', 'dialog.js', 'motion.js'];
 
 function run(args) {
   return spawnSync('node', [SCRIPT, '--allow-dirty', ...args], { encoding: 'utf8' });

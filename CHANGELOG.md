@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- 規格修訂（2026-12-29，齊定案）：去 AI 味規則寫入 `SPEC.md` §6B——禁用英文大寫 eyebrow 與解釋性副標、AI 味說明文案整段不要；大標題 24–28px、密度收緊；卡片／搜尋框圓角 10px＋清楚邊框＋輕陰影、按鈕 6px 不變、不用大藥丸與漸層按鈕；導覽／分類圖示上色、計數實際資料即時算膠囊；卡片去冗餘描述句改小標籤（搜尋仍搜描述）、拿掉假精緻編號；子分類／分頁用分段控制、查看全部用文字連結、分類標題不加彩色圖示底；語意色與站識別色分離配文字／圖示、側欄選取態左側站色直線＋極淡底、漢堡三根等長細線中間站色與標題垂直置中。九站已套版本清單見 §6B，個人站凍結未套。`docs/ADVANCED.md`／`docs/COMPONENTS.md` 同步註明衝突以 §6B 為準，模板 `templates/base.template.html` 拿掉 hero／eyebrow／副標佔位，展示頁標註 hero 元件僅相容保留。本次僅文件與模板佔位修訂，未改 Token 數值與元件 API，版號不 bump（維持 v2.1.0），各站不需重釘、已套的站不受影響。
+## v2.2.0 — 2026-12-29
+
+- 新增動效系統（齊 2026-12-29 看示範定案，nav 先試點、其他站等驗收再逐站決定）：motion token（duration 五階含 layout 420ms／number 640ms、ease-out／ease-spring 兩條 cubic-bezier，Token 型別新增 cubicBezier）；`components/motion/` 數字逐位滾動（`ChiNumber.html/set/format/initAll`，千分位、tabular numbers、aria-label 完整數字、reduced-motion 直接顯示）與版面讓位 primitive（`.chi-motion-layout`／`.chi-motion-fade`）；Button 維持 6px 小圓角加按下回彈、Switch 拇指與 Tabs 用 ease-spring、Sidebar 桌面收合 transition width 主內容平滑讓位；`prefers-reduced-motion` 全關。規格 SPEC §6C、用法 docs/COMPONENTS.md Motion 節、展示頁 Motion 區、tests/motion.test.mjs。dist 新增 motion.js，sync-site 的 nav 子集加入 motion.js；各站重釘後才生效，未重釘的站不受影響。本次為 v2.2.0（minor）：新增 Token 與元件，依 docs/RELEASE.md §2 判為 minor。
+
+- 規格修訂（2026-12-29，齊定案）：去 AI 味規則寫入 `SPEC.md` §6B——禁用英文大寫 eyebrow 與解釋性副標、AI 味說明文案整段不要；大標題 24–28px、密度收緊；卡片／搜尋框圓角 10px＋清楚邊框＋輕陰影、按鈕 6px 不變、不用大藥丸與漸層按鈕；導覽／分類圖示上色、計數實際資料即時算膠囊；卡片去冗餘描述句改小標籤（搜尋仍搜描述）、拿掉假精緻編號；子分類／分頁用分段控制、查看全部用文字連結、分類標題不加彩色圖示底；語意色與站識別色分離配文字／圖示、側欄選取態左側站色直線＋極淡底、漢堡三根等長細線中間站色與標題垂直置中。九站已套版本清單見 §6B，個人站凍結未套。`docs/ADVANCED.md`／`docs/COMPONENTS.md` 同步註明衝突以 §6B 為準，模板 `templates/base.template.html` 拿掉 hero／eyebrow／副標佔位，展示頁標註 hero 元件僅相容保留。該次文件與模板佔位修訂本身未改 Token 數值與元件 API，隨 v2.2.0 一併發版；已套的站不受影響。
 
 ## v2.1.0 — 2026-12-27
 

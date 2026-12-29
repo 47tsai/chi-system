@@ -23,7 +23,8 @@
   background: var(--chi-sidebar-background);
   border-right: var(--chi-base-border-default-width) solid var(--chi-color-line);
   transform: translateX(-100%);
-  transition: transform var(--chi-duration-base) ease;
+  overflow: hidden;
+  transition: transform var(--chi-motion-duration-base) var(--chi-motion-ease-out), width var(--chi-motion-duration-layout) var(--chi-motion-ease-spring);
 }
 .chi-sidebar.mobile-open {
   transform: none;
@@ -98,6 +99,8 @@ html.chi-sidebar-open body {
   cursor: pointer;
   flex: 0 0 auto;
 }
+.chi-sidebar__trigger, .chi-sidebar__theme { transition: transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring), background-color var(--chi-motion-duration-base) var(--chi-motion-ease-out); }
+.chi-sidebar__trigger:active, .chi-sidebar__theme:active { transform: scale(0.94); }
 .chi-sidebar__trigger:focus-visible,
 .chi-sidebar__theme:focus-visible {
   outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
@@ -113,6 +116,7 @@ html.chi-sidebar-open body {
   padding: var(--chi-space-2);
 }
 .chi-sidebar__nav a {
+  transition: background-color var(--chi-motion-duration-base) var(--chi-motion-ease-out), color var(--chi-motion-duration-base) var(--chi-motion-ease-out);
   display: flex;
   align-items: center;
   gap: var(--chi-space-2);

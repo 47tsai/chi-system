@@ -268,7 +268,7 @@
   height: var(--chi-base-switch-thumb-size);
   border-radius: var(--chi-radius-full);
   background-color: var(--chi-color-surface);
-  transition: transform var(--chi-duration);
+  transition: transform var(--chi-motion-duration-base) var(--chi-motion-ease-spring);
 }
 
 .chi-switch__input:checked {
@@ -307,9 +307,11 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    color var(--chi-duration),
-    border-color var(--chi-duration);
+    color var(--chi-motion-duration-base) var(--chi-motion-ease-out),
+    border-color var(--chi-motion-duration-base) var(--chi-motion-ease-out),
+    transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring);
 }
+.chi-tab:active:not(:disabled) { transform: scale(0.98); }
 
 .chi-tab:hover:not(:disabled) {
   color: var(--chi-color-text-primary);
@@ -674,6 +676,7 @@ a {
   .chi-check__input,
   .chi-radio__input,
   .chi-switch__input,
+  .chi-switch__input::after,
   .chi-card,
   .chi-list__item,
   .chi-tab,

@@ -40,7 +40,7 @@ const tokenFiles = [
     .map((name) => 'brands/' + name),
 ];
 const TOKEN_METADATA = new Set(['$description', '$type', '$extensions', '$deprecated', '$experimental']);
-const SUPPORTED_TOKEN_TYPES = new Set(['color', 'dimension', 'duration', 'fontFamily', 'fontWeight', 'number', 'shadow']);
+const SUPPORTED_TOKEN_TYPES = new Set(['color', 'dimension', 'duration', 'fontFamily', 'fontWeight', 'number', 'shadow', 'cubicBezier']);
 function validateTokenNode(node, file, tokenPath = '') {
   if (!node || typeof node !== 'object' || Array.isArray(node)) {
     fail('Token 結構錯誤：' + file + ' ' + (tokenPath || '(root)') + ' 必須是物件');
@@ -65,6 +65,9 @@ function validateTokenNode(node, file, tokenPath = '') {
       }
       if (node.$type === 'number' && !/^\{[^{}]+\}$/.test(value) && !Number.isFinite(Number(value))) {
         fail('Number Token 必須是有限數值：' + file + ' ' + tokenPath);
+      }
+      if (node.$type === 'cubicBezier' && !/^cubic-bezier\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*\)$/.test(value) && !/^\{[^{}]+\}$/.test(value)) {
+        fail('cubicBezier Token 必須是 cubic-bezier(x1, y1, x2, y2)：' + file + ' ' + tokenPath);
       }
       if (node.$type === 'duration' && !/^\d+(?:\.\d+)?(?:ms|s)$/.test(value) && !/^\{[^{}]+\}$/.test(value)) {
         fail('Duration Token 必須使用 ms 或 s：' + file + ' ' + tokenPath);
@@ -416,7 +419,7 @@ for (const site of siteRecords) {
   if (!output.includes('data-chi-layout="' + expectedLayout + '"')) {
     fail('網站建置輸出未套用版式：' + site.id + ' expected=' + expectedLayout);
   }
-  for (const asset of ['../../tokens.css', '../../components.css', '../../theme.js', '../../sidebar.js', '../../tabs.js', '../../dialog.js', '../../menu.js']) {
+  for (const asset of ['../../tokens.css', '../../components.css', '../../theme.js', '../../sidebar.js', '../../tabs.js', '../../dialog.js', '../../menu.js', '../../motion.js']) {
     if (!output.includes(asset)) fail('網站建置輸出缺少共用資產路徑：' + site.id + ' ' + asset);
     const resolved = path.resolve(ROOT, 'dist', 'sites', site.id, asset);
     if (!resolved.startsWith(path.join(ROOT, 'dist') + path.sep) || !existsSync(resolved)) fail('網站建置輸出引用不存在或越界的共用資產：' + site.id + ' ' + asset);
@@ -438,7 +441,7 @@ function collectDistFiles(directory, prefix = '') {
   });
 }
 const expectedDistFiles = new Set([
-  'components.css', 'dialog.js', 'icon.js', 'menu.js', 'sidebar.js', 'tabs.js', 'theme.js', 'tokens.css',
+  'components.css', 'dialog.js', 'icon.js', 'menu.js', 'motion.js', 'sidebar.js', 'tabs.js', 'theme.js', 'tokens.css',
   ...siteRecords.map((site) => 'sites/' + site.id + '/index.html'),
   ...siteRecords.flatMap((site) => [site.logoLight, site.logoDark]),
 ]);

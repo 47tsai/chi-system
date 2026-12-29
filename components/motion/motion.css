@@ -1,0 +1,54 @@
+/* chi-system Motion — 動效只服務狀態變化與空間關係（齊 2026-12-29 看示範定案）。
+   三種：數字逐位滾動、版面讓位、按鈕／開關回彈（回彈在 button／base／sidebar）。
+   曲線與時間一律引 motion token；prefers-reduced-motion 全關。 */
+
+/* 版面讓位 primitive：側欄展開／收合、面板改寬時，相鄰內容平滑讓位。 */
+.chi-motion-layout {
+  transition:
+    width var(--chi-motion-duration-layout) var(--chi-motion-ease-spring),
+    flex-basis var(--chi-motion-duration-layout) var(--chi-motion-ease-spring),
+    margin var(--chi-motion-duration-layout) var(--chi-motion-ease-spring),
+    padding var(--chi-motion-duration-layout) var(--chi-motion-ease-spring);
+}
+
+/* 一般淡入淡出：狀態切換用，不做裝飾性進場。 */
+.chi-motion-fade {
+  transition: opacity var(--chi-motion-duration-slow) var(--chi-motion-ease-out);
+}
+
+/* 數字逐位滾動：ChiNumber（motion.js）產生 digit column，千分位逗號不動。
+   tabular numbers 讓位寬固定，滾動時不左右跳。 */
+.chi-number {
+  display: inline-flex;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.chi-number__digit {
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  overflow: hidden;
+}
+.chi-number__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--chi-motion-duration-number) var(--chi-motion-ease-out);
+}
+.chi-number__strip > span {
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.chi-number__sep {
+  width: 0.28em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chi-motion-layout,
+  .chi-motion-fade,
+  .chi-number__strip {
+    transition: none;
+  }
+}

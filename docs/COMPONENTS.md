@@ -13,6 +13,7 @@
 <script src="/tabs.js" defer></script>
 <script src="/dialog.js" defer></script>
 <script src="/menu.js" defer></script>
+<script src="/motion.js" defer></script>
 ```
 
 以上是 Header 版式。Sidebar 版式需在 `<head>` 中、樣式表之前同步載入 Sidebar Runtime，並以 script attribute 指定唯一的站點收合 key：
@@ -49,6 +50,7 @@ Theme 必須先於 Sidebar；兩者皆同步載入且早於樣式表，避免首
 | Dialog | `components/base/base.css`、`components/dialog/dialog.js` | 需要暫時聚焦的任務 | 原生 dialog、aria-labelledby、開啟／關閉與焦點返回契約 |
 | Data states | `components/base/base.css` | Loading、Empty、Error、Success | 使用 status／alert 語意；狀態標題與說明清楚可讀 |
 | Icon | `components/icon/` | 內嵌 SVG 圖示（取代 Font Awesome CDN） | `chiIcon()` 回傳 inline svg；未知名稱回傳 fallback，不拋錯 |
+| Motion | `components/motion/`、`components/motion/motion.js` | 數字逐位滾動、版面讓位、回彈曲線 | 規格見 SPEC §6C；reduced-motion 直接顯示 |
 | Advanced | `components/advanced/`、`components/menu/menu.js` | 進階版 hero／搜尋／標籤／連結卡／統計／清單／卡片格／漢堡選單 | 規格見 `docs/ADVANCED.md`；漢堡三根等長細線、中間點綴色、無框 |
 
 ## Runtime JavaScript API
@@ -67,6 +69,7 @@ Runtime 會在共用殼載入時自動初始化。以下公開方法供動態插
 | Tabs | `ChiTabs.init(root)`、`ChiTabs.initAll()` | 初始化指定的 `[data-chi-tabs]` 根節點，或掃描整份文件；適用動態插入的 Tabs |
 | Dialog | `ChiDialog.init(dialog)`、`ChiDialog.initAll()` | 初始化指定 Dialog，或掃描整份文件 |
 | Dialog | `ChiDialog.open(dialog, opener)`、`ChiDialog.close(dialog, returnValue)` | 以原生 modal 開啟／關閉；`open` 成功回傳 `true`，無法開啟回傳 `false` |
+| Motion | `ChiNumber.html(value, options)`、`ChiNumber.set(el, value, options)`、`ChiNumber.format(value)`、`ChiNumber.initAll(root)` | 數字逐位滾動；`options.label` 為完整可讀標籤 |
 | Icon | `ChiIcon.icon(name, options)`（即 `ChiIcon.chiIcon`）、`ChiIcon.has(name)`、`ChiIcon.list()` | 依 Font Awesome 寫法取圖示，回傳完整 inline svg 字串；`has` 檢查圖示是否存在，`list` 列出全部 key |
 
 事件：`window` 會派發 `chi-theme-change`（`detail: { mode, effective }`）與 `chi-sidebar-change`（`detail: { collapsed }`）。監聽器應依事件 detail 更新自己的介面，不要直接修改 CHI 內部的 DOM 狀態。`setPreviewMode()` 不儲存偏好；正式使用者操作請用 `setMode()`。
@@ -83,6 +86,16 @@ window.addEventListener('chi-theme-change', (event) => {
 ```
 
 Runtime 物件是版本化公開 API；未列出的內部函式、DOM class 與私有屬性不保證跨版本相容。呼叫 Dialog API 時傳入實際 DOM Element，不是 ID 字串。
+
+## Motion 數字滾動
+
+```html
+<span data-chi-number="1234" data-chi-number-label="1,234 個網站"></span>
+```
+
+動態更新時呼叫 `ChiNumber.set(el, value, { label: '…' })`；位數相同逐位滾動，
+位數不同重建欄位。`prefers-reduced-motion` 時直接顯示格式化數字。
+版面讓位用 `.chi-motion-layout`，曲線與時間只引 `motion.*` token（SPEC §6C）。
 
 ## Button
 

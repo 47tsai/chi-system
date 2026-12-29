@@ -566,6 +566,14 @@
     "slow": {
       "$type": "duration",
       "$value": "320ms"
+    },
+    "layout": {
+      "$type": "duration",
+      "$value": "420ms"
+    },
+    "number": {
+      "$type": "duration",
+      "$value": "640ms"
     }
   },
   "focus": {
@@ -913,6 +921,18 @@
     "section": {
       "$type": "dimension",
       "$value": "48px"
+    }
+  },
+  "easing": {
+    "out": {
+      "$description": "一般狀態變化：快起步、柔和停下",
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "spring": {
+      "$description": "按鈕／開關／版面讓位：輕微過衝回彈，不誇張",
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.34, 1.4, 0.64, 1)"
     }
   }
 }

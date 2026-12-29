@@ -197,5 +197,37 @@
       "$type": "shadow",
       "$value": "{shadow.whisper-light}"
     }
+  },
+  "motion": {
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "duration-base": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "duration-slow": {
+      "$type": "duration",
+      "$value": "{duration.slow}"
+    },
+    "duration-layout": {
+      "$description": "側欄展開／收合、主內容讓位",
+      "$type": "duration",
+      "$value": "{duration.layout}"
+    },
+    "duration-number": {
+      "$description": "數字逐位滾動",
+      "$type": "duration",
+      "$value": "{duration.number}"
+    },
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": "{easing.out}"
+    },
+    "ease-spring": {
+      "$type": "cubicBezier",
+      "$value": "{easing.spring}"
+    }
   }
 }
