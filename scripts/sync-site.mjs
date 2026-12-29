@@ -53,7 +53,7 @@ const SITE_CONFIG = {
   substracker: {
     vendoredDir: 'public/chi-system',
     release: 'public/release.json',
-    files: ['tokens.css', 'components.css', 'theme.js'],
+    files: ['tokens.css', 'components.css', 'theme.js', 'motion.js'],
   },
 };
 
